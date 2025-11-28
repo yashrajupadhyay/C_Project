@@ -100,23 +100,23 @@ void showSeats(struct Flight f)
     }
     printf("\nTotal free seats: %d/%d\n", freeseat, f.total_seats);
 }
-
 void showFlights()
 {
-
     FILE *fp = fopen("Flight_details.txt", "r");
     if (!fp)
     {
-        printf("Error!");
+        printf("Error opening file!\n");
         return;
     }
-    struct Flight f;
-    while (fscanf(fp, "%d,%29[^,],%29[^,],%29[^,],%f,%d", &f.id, f.name, f.from, f.to, &f.price, &f.total_seats) != EOF)
-    {
-        for (int i = 0; i < f.total_seats; i++)
-            fscanf(fp, "%d", &f.seats[i]);
 
-        printf("\nFlight %d: %s (%s -> %s) | Total Seats: %d | Price: %.2f\n", f.id, f.name, f.from, f.to, f.total_seats, f.price);
+    struct Flight f;
+    while (fscanf(fp, "%d,%29[^,],%29[^,],%29[^,],%f,%d",
+                  &f.id, f.name, f.from, f.to, &f.price, &f.total_seats) != EOF)
+    {
+        printf("\nFlight %d: %s (%s -> %s) | Total Seats: %d | Price: %.2f\n",
+               f.id, f.name, f.from, f.to, f.total_seats, f.price);
+
+        // Call showSeats without reading seats from file
         showSeats(f);
     }
 
